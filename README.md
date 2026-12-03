@@ -42,9 +42,11 @@ The sidebar row carries the same summary as counts: one circle per non-empty sta
 ### Install
 
 ```sh
-dsh plugin add github:No1064/dsh-active-sessions
+dsh plugin add @no1064/dsh-active-sessions
 # desktop app:
-dsh plugin --profile desktop add github:No1064/dsh-active-sessions
+dsh plugin --profile desktop add @no1064/dsh-active-sessions
+# or straight from GitHub:
+dsh plugin add github:No1064/dsh-active-sessions
 ```
 
 Then restart the app once so the client bundle is republished.
@@ -93,9 +95,11 @@ MIT
 ### 安装
 
 ```sh
-dsh plugin add github:No1064/dsh-active-sessions
+dsh plugin add @no1064/dsh-active-sessions
 # 桌面端：
-dsh plugin --profile desktop add github:No1064/dsh-active-sessions
+dsh plugin --profile desktop add @no1064/dsh-active-sessions
+# 或者直接从 GitHub 安装：
+dsh plugin add github:No1064/dsh-active-sessions
 ```
 
 安装后重启一次应用，客户端模块图需要重新发布。

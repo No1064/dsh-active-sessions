@@ -1,5 +1,5 @@
 {
-  "name": "dsh-active-sessions",
+  "name": "@no1064/dsh-active-sessions",
   "version": "0.3.0",
   "description": "Sidebar panel for DeepSeek Harness: running, waiting-for-review, completed-unread and recent sessions.",
   "icon": "./icon.svg",
