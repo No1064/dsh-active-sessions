@@ -1,0 +1,51 @@
+{
+  "name": "dsh-active-sessions",
+  "version": "0.3.0",
+  "description": "Sidebar panel for DeepSeek Harness: running, waiting-for-review, completed-unread and recent sessions.",
+  "icon": "./icon.svg",
+  "author": "No1064",
+  "homepage": "https://github.com/No1064/dsh-active-sessions#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/No1064/dsh-active-sessions.git"
+  },
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "dsh": ">=0.2.2-rc.5 <0.3.0"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "sidebar",
+    "sessions",
+    "activity",
+    "dashboard",
+    "session-board"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "assets",
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}
