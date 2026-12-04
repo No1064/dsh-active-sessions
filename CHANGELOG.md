@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 0.3.1 — 2026-12-04
+
+- 修复：包改名为 `@no1064/dsh-active-sessions` 后，客户端模块 id 仍写旧名，导致侧栏入口与页面不加载；模块 id 现与包名一致。
+
 ## 0.3.0 — 2026-12-03
 
 - 发布到 npm：包名 `@no1064/dsh-active-sessions`（`dsh-active-sessions` 已被他人占用）；声明 `engines.dsh = ">=0.2.2-rc.5 <0.3.0"`，供插件市场显示兼容性与筛选。

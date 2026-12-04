@@ -10,7 +10,7 @@
 // `uiWorkspace.openSession`, so
 // this plugin keeps no state of its own and never touches the sidebar shell.
 window.__ModuleLoader__.load({
-  id: 'dsh-active-sessions',
+  id: '@no1064/dsh-active-sessions',
   factory(require) {
     const React = require('react')
     const h = React.createElement
@@ -777,7 +777,7 @@ window.__ModuleLoader__.load({
 
     /** Cordis plugin object consumed by the Client module system. */
     return {
-      name: 'dsh-active-sessions',
+      name: '@no1064/dsh-active-sessions',
       inject: ['slots'],
       apply(ctx) {
         ensureStyle()
@@ -791,24 +791,24 @@ window.__ModuleLoader__.load({
                   id: PANEL_ID,
                   order: ROW_ORDER,
                   label: function () { return COPY.label },
-                  registrant: 'dsh-active-sessions',
+                  registrant: '@no1064/dsh-active-sessions',
                 },
                 components.ActiveSessionsIcon,
               )
             })
           },
-          'dsh-active-sessions: sidebar row',
+          '@no1064/dsh-active-sessions: sidebar row',
         )
         ctx.effect(
           function () {
             return ctx.slots.inject('main', function () {
               return ctx.slots.register(
-                { name: 'main', key: PANEL_ID, registrant: 'dsh-active-sessions' },
+                { name: 'main', key: PANEL_ID, registrant: '@no1064/dsh-active-sessions' },
                 components.ActiveSessionsPage,
               )
             })
           },
-          'dsh-active-sessions: main panel',
+          '@no1064/dsh-active-sessions: main panel',
         )
       },
     }

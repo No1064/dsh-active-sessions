@@ -52,7 +52,7 @@ const plugin = factory((name) => {
   if (name === 'react') return React
   throw new Error('unexpected require: ' + name)
 })
-assert.equal(plugin.name, 'dsh-active-sessions')
+assert.equal(plugin.name, '@no1064/dsh-active-sessions')
 assert.deepEqual(plugin.inject, ['slots'])
 
 const NOW = Date.UTC(2026, 11, 3, 6, 0, 0)

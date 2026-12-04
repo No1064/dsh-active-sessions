@@ -1,69 +1,16 @@
-# Active Sessions · 活动会话
+# 活动会话 · Active Sessions
 
-[English](#english) | [中文](#中文)
+[中文](#中文) | [English](#english)
 
-> A sidebar panel for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) that answers one question: **what needs me right now?**
+> 一个 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 侧栏面板，只回答一个问题：**现在有什么在等我？**
 >
-> 一个 DeepSeek Harness 侧栏面板，只回答一个问题：**现在有什么在等我？**
+> A sidebar panel for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) that answers one question: **what needs me right now?**
 
-![Active Sessions panel in the DSH window](assets/app-window.png)
+![活动会话面板](assets/app-window.png)
 
-| Sidebar counts · 侧栏计数 | Empty states · 空状态 |
+| 侧栏计数 | 空状态 |
 | --- | --- |
-| ![Sidebar counts](assets/sidebar.png) | ![Empty states](assets/empty.png) |
-
----
-
-<a id="english"></a>
-## English
-
-### What it shows
-
-| Group | Meaning | Badge |
-| --- | --- | --- |
-| **Running** | The session or one of its subagents is still working | grey spinner |
-| **Waiting on you** | A tool approval, a plan review or a question is pending | amber, with the exact ask |
-| **Completed unread** | The session finished while you were elsewhere | green |
-| **Recent** | Everything else, newest first | none |
-
-Opening a session marks it read through DSH's own navigation, so the green badge clears exactly like the sidebar dot does.
-
-The sidebar row carries the same summary as counts: one circle per non-empty state, straight after the label. When the sidebar folds to the icon rail, the counts collapse into a single priority dot. With nothing to report, no badge is drawn at all.
-
-### How it behaves
-
-- **Live data, no own state.** Subscribes to `sessions.list`, `workspaces.list` and `uiSession.sessionStatus`; nothing is stored by the plugin.
-- **Status priority follows the sidebar:** pending interaction → running (including running subagents) → unread completion → recent.
-- **Fixed header, scrolling list.** The three status panels keep their height and scroll their cards inside; the 最近会话 heading stays put while only its rows scroll.
-- **Feeds, not walls.** The recent list fills the space it is given, then loads 20 more rows per click of 加载更多.
-- **Theme-native colours.** Status colours come from DSH's own tokens, so light and dark stay in sync.
-- **Skips the noise.** Blank drafts, subagent children and archived sessions never appear.
-
-### Install
-
-```sh
-dsh plugin add @no1064/dsh-active-sessions
-# desktop app:
-dsh plugin --profile desktop add @no1064/dsh-active-sessions
-# or straight from GitHub:
-dsh plugin add github:No1064/dsh-active-sessions
-```
-
-Then restart the app once so the client bundle is republished.
-
-Requirements: DeepSeek Harness `>=0.2.2-rc.5 <0.3.0`, declared as `engines.dsh` so the plugin market can show compatibility and filter by it.
-
-### Development
-
-```sh
-node test/smoke.mjs
-```
-
-The smoke test loads `client.js` with a small React stub and a fake client context. It covers slot registration, group priority, unread clearing, recency ordering, paging, the sidebar summary and the fold behaviour.
-
-### License
-
-MIT
+| ![侧栏计数](assets/sidebar.png) | ![空状态](assets/empty.png) |
 
 ---
 
@@ -115,5 +62,58 @@ node test/smoke.mjs
 冒烟测试用最小 React 桩和假 Client Context 加载 `client.js`，覆盖槽位注册、分组优先级、完成未读清除、排序、分页、侧栏汇总与折叠行为。
 
 ### 许可
+
+MIT
+
+---
+
+<a id="english"></a>
+## English
+
+### What it shows
+
+| Group | Meaning | Badge |
+| --- | --- | --- |
+| **Running** | The session or one of its subagents is still working | grey spinner |
+| **Waiting on you** | A tool approval, a plan review or a question is pending | amber, with the exact ask |
+| **Completed unread** | The session finished while you were elsewhere | green |
+| **Recent** | Everything else, newest first | none |
+
+Opening a session marks it read through DSH's own navigation, so the green badge clears exactly like the sidebar dot does.
+
+The sidebar row carries the same summary as counts: one circle per non-empty state, straight after the label. When the sidebar folds to the icon rail, the counts collapse into a single priority dot. With nothing to report, no badge is drawn at all.
+
+### How it behaves
+
+- **Live data, no own state.** Subscribes to `sessions.list`, `workspaces.list` and `uiSession.sessionStatus`; nothing is stored by the plugin.
+- **Status priority follows the sidebar:** pending interaction → running (including running subagents) → unread completion → recent.
+- **Fixed header, scrolling list.** The three status panels keep their height and scroll their cards inside; the 最近会话 heading stays put while only its rows scroll.
+- **Feeds, not walls.** The recent list fills the space it is given, then loads 20 more rows per click of 加载更多.
+- **Theme-native colours.** Status colours come from DSH's own tokens, so light and dark stay in sync.
+- **Skips the noise.** Blank drafts, subagent children and archived sessions never appear.
+
+### Install
+
+```sh
+dsh plugin add @no1064/dsh-active-sessions
+# desktop app:
+dsh plugin --profile desktop add @no1064/dsh-active-sessions
+# or straight from GitHub:
+dsh plugin add github:No1064/dsh-active-sessions
+```
+
+Then restart the app once so the client bundle is republished.
+
+Requirements: DeepSeek Harness `>=0.2.2-rc.5 <0.3.0`, declared as `engines.dsh` so the plugin market can show compatibility and filter by it.
+
+### Development
+
+```sh
+node test/smoke.mjs
+```
+
+The smoke test loads `client.js` with a small React stub and a fake client context. It covers slot registration, group priority, unread clearing, recency ordering, paging, the sidebar summary and the fold behaviour.
+
+### License
 
 MIT

@@ -1,7 +1,7 @@
 {
   "name": "@no1064/dsh-active-sessions",
-  "version": "0.3.0",
-  "description": "Sidebar panel for DeepSeek Harness: running, waiting-for-review, completed-unread and recent sessions.",
+  "version": "0.3.1",
+  "description": "DeepSeek Harness 侧栏面板：进行中、待审核、已完成未读与最近会话，一眼看到现在在等什么。",
   "icon": "./icon.svg",
   "author": "No1064",
   "homepage": "https://github.com/No1064/dsh-active-sessions#readme",
